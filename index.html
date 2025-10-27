@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentaL Health Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h1>MentaL Health</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary" id="appointmentBtn">
+                        <i class="fas fa-calendar-plus"></i>
+                        Book Appointment
+                    </button>
+                    <button class="btn-secondary" id="medicationBtn">
+                        <i class="fas fa-pills"></i>
+                        Medication Reminder
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Chat Interface -->
+        <main class="chat-container">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="fas fa-robot"></i>
+                    <h2>Health Assistant</h2>
+                    <span class="status-indicator online">Online</span>
+                </div>
+                <div class="chat-controls">
+                    <button class="btn-icon" id="clearChatBtn" title="Clear Chat">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="btn-icon" id="minimizeBtn" title="Minimize">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            Hello! I'm your Mentak Health Assistant. I'm here to help you with:
+                            <ul>
+                                <li>Health questions and concerns</li>
+                                <li>Symptom checking</li>
+                                <li>Appointment booking</li>
+                                <li>Medication reminders</li>
+                                <li>General health advice</li>
+                            </ul>
+                            How can I assist you today?
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions" id="quickActions">
+                <button class="quick-action-btn" data-action="symptoms">
+                    <i class="fas fa-stethoscope"></i>
+                    Check Symptoms
+                </button>
+                <button class="quick-action-btn" data-action="appointment">
+                    <i class="fas fa-calendar"></i>
+                    Book Appointment
+                </button>
+                <button class="quick-action-btn" data-action="medication">
+                    <i class="fas fa-pills"></i>
+                    Medication Help
+                </button>
+                <button class="quick-action-btn" data-action="emergency">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Emergency Info
+                </button>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Type your health question here..." autocomplete="off">
+                    <button class="btn-send" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-suggestions" id="inputSuggestions">
+                    <span class="suggestion">Ask about symptoms</span>
+                    <span class="suggestion">Book an appointment</span>
+                    <span class="suggestion">Medication questions</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar for additional features -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <h3>Health Tools</h3>
+                <div class="tool-card">
+                    <i class="fas fa-thermometer-half"></i>
+                    <h4>BMI Calculator</h4>
+                    <p>Calculate your Body Mass Index</p>
+                    <button class="btn-primary" onclick="openBMICalculator()">Calculate</button>
+                </div>
+                <div class="tool-card">
+                    <i class="fas fa-heart"></i>
+                    <h4>Heart Rate Monitor</h4>
+                    <p>Track your heart rate</p>
+                    <button class="btn-primary" onclick="openHeartRateMonitor()">Start</button>
+                </div>
+                <div class="tool-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>Medication Tracker</h4>
+                    <p>Set medication reminders</p>
+                    <button class="btn-primary" onclick="openMedicationTracker()">Manage</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book Appointment</h3>
+                <button class="close-btn" onclick="closeModal('appointmentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="patientName">Full Name</label>
+                        <input type="text" id="patientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentType">Appointment Type</label>
+                        <select id="appointmentType" required>
+                            <option value="">Select type</option>
+                            <option value="general">General Consultation</option>
+                            <option value="specialist">Specialist Consultation</option>
+                            <option value="follow-up">Follow-up</option>
+                            <option value="emergency">Emergency</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preferredDate">Preferred Date</label>
+                        <input type="date" id="preferredDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="preferredTime">Preferred Time</label>
+                        <select id="preferredTime" required>
+                            <option value="">Select time</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="symptoms">Brief description of symptoms (optional)</label>
+                        <textarea id="symptoms" rows="3" placeholder="Describe your symptoms or concerns"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Book Appointment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="medicationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Medication Reminder</h3>
+                <button class="close-btn" onclick="closeModal('medicationModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="medicationForm">
+                    <div class="form-group">
+                        <label for="medicationName">Medication Name</label>
+                        <input type="text" id="medicationName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dosage">Dosage</label>
+                        <input type="text" id="dosage" placeholder="e.g., 500mg" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="frequency">Frequency</label>
+                        <select id="frequency" required>
+                            <option value="">Select frequency</option>
+                            <option value="once">Once daily</option>
+                            <option value="twice">Twice daily</option>
+                            <option value="three">Three times daily</option>
+                            <option value="four">Four times daily</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reminderTime">Reminder Time</label>
+                        <input type="time" id="reminderTime" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Set Reminder</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
